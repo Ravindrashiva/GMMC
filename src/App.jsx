@@ -6,8 +6,10 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import ServicesPage from "./pages/ServicesPage";
 import Contact from "./pages/Contact";
+import Gallery from "./pages/Gallery"; 
+import ServiceDetail from "./pages/ServiceDetail"; 
+import Clients from "./pages/Clients"; 
 
-// Helper component to fix "Scrolling to middle" when changing pages
 const ScrollToTop = () => {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -19,20 +21,30 @@ const ScrollToTop = () => {
 function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop /> {/* Forces page to top on every navigation */}
+      <ScrollToTop />
       
-      <div className="flex flex-col min-h-screen">
+      {/* 
+          1. Removed 'bg-[#020617]' (Dark Blue)
+          2. Note: 'text-white' is kept so your text is visible 
+          if your global CSS background is dark.
+      */}
+      <div className="relative min-h-screen flex flex-col text-white selection:bg-sky-400/30 font-sans">
+        
+        {/* --- ALL BLUE GRADIENTS AND BACKGROUND DIVS REMOVED --- */}
+        
         <Navbar /> 
         
-        {/* Main content area grows to push footer down */}
-        <main className="flex-grow">
+        <main className="flex-grow pt-24 pb-12 relative z-10"> 
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
             <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:id" element={<ServiceDetail />} />
+            <Route path="/clients" element={<Clients />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/gallery" element={<Gallery />} />
             
-            {/* Optional: 404 Redirect to Home if page doesn't exist */}
+            {/* Redirect unknown routes to Home */}
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
